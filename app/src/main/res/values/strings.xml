@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AIML Pose Detector</string>
+    <string name="app_tagline">AI-Powered Fitness Coach</string>
+    <string name="welcome_text">Welcome back</string>
+    <string name="choose_workout">Choose your workout</string>
+    <string name="exercise_selection_title">Choose an exercise</string>
+
+    <!-- Camera screen -->
+    <string name="switch_camera">Switch camera</string>
+    <string name="reset_count">Reset count</string>
+    <string name="go_back">Go back</string>
+    <string name="counts_reset">Counts reset</string>
+</resources>

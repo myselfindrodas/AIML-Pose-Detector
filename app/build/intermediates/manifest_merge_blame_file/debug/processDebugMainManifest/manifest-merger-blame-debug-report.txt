@@ -1,0 +1,210 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.aimlposedetector"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-feature
+11-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:5:5-7:36
+12        android:name="android.hardware.camera"
+12-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:6:9-47
+13        android:required="false" />
+13-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:7:9-33
+14
+15    <uses-permission android:name="android.permission.CAMERA" />
+15-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:8:5-65
+15-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:8:22-62
+16
+17    <permission
+17-->[androidx.core:core:1.13.1] C:\Users\Dell\.gradle\caches\transforms-4\025fc4aa65fc15a412d955e8d3385291\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+18        android:name="com.example.aimlposedetector.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+18-->[androidx.core:core:1.13.1] C:\Users\Dell\.gradle\caches\transforms-4\025fc4aa65fc15a412d955e8d3385291\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+19        android:protectionLevel="signature" />
+19-->[androidx.core:core:1.13.1] C:\Users\Dell\.gradle\caches\transforms-4\025fc4aa65fc15a412d955e8d3385291\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+20
+21    <uses-permission android:name="com.example.aimlposedetector.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+21-->[androidx.core:core:1.13.1] C:\Users\Dell\.gradle\caches\transforms-4\025fc4aa65fc15a412d955e8d3385291\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+21-->[androidx.core:core:1.13.1] C:\Users\Dell\.gradle\caches\transforms-4\025fc4aa65fc15a412d955e8d3385291\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+22    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+23    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+23-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:25:5-79
+23-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:25:22-76
+24    <uses-permission android:name="android.permission.INTERNET" />
+24-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:26:5-67
+24-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:26:22-64
+25
+26    <application
+26-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:10:5-39:19
+27        android:allowBackup="true"
+27-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:11:9-35
+28        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+28-->[androidx.core:core:1.13.1] C:\Users\Dell\.gradle\caches\transforms-4\025fc4aa65fc15a412d955e8d3385291\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+29        android:debuggable="true"
+30        android:extractNativeLibs="false"
+31        android:icon="@android:mipmap/sym_def_app_icon"
+31-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:12:9-56
+32        android:label="@string/app_name"
+32-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:13:9-41
+33        android:supportsRtl="true"
+33-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:14:9-35
+34        android:testOnly="true"
+35        android:theme="@style/Theme.AIMLPoseDetector" >
+35-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:15:9-54
+36
+37        <!-- Splash (launcher) -->
+38        <activity
+38-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:18:9-26:20
+39            android:name="com.example.aimlposedetector.ui.splash.SplashActivity"
+39-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:19:13-53
+40            android:exported="true"
+40-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:20:13-36
+41            android:theme="@style/Theme.AIMLPoseDetector.Splash" >
+41-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:21:13-65
+42            <intent-filter>
+42-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:22:13-25:29
+43                <action android:name="android.intent.action.MAIN" />
+43-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:23:17-69
+43-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:23:25-66
+44
+45                <category android:name="android.intent.category.LAUNCHER" />
+45-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:24:17-77
+45-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:24:27-74
+46            </intent-filter>
+47        </activity>
+48
+49        <!-- Exercise selection -->
+50        <activity
+50-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:29:9-31:40
+51            android:name="com.example.aimlposedetector.ui.main.MainActivity"
+51-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:30:13-49
+52            android:exported="false" />
+52-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:31:13-37
+53
+54        <!-- Camera / pose detection -->
+55        <activity
+55-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:34:9-37:72
+56            android:name="com.example.aimlposedetector.ui.camera.CameraActivity"
+56-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:35:13-53
+57            android:exported="false"
+57-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:36:13-37
+58            android:theme="@style/Theme.AIMLPoseDetector.Fullscreen" />
+58-->D:\Android Projects\AIML Pose Detector\app\src\main\AndroidManifest.xml:37:13-69
+59
+60        <service
+60-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:24:9-33:19
+61            android:name="androidx.camera.core.impl.MetadataHolderService"
+61-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:25:13-75
+62            android:enabled="false"
+62-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:26:13-36
+63            android:exported="false" >
+63-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:27:13-37
+64            <meta-data
+64-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:30:13-32:89
+65                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+65-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:31:17-103
+66                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+66-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Dell\.gradle\caches\transforms-4\3aff66562ddd49e5c6e843cd877e5886\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:32:17-86
+67        </service>
+68
+69        <provider
+69-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+70            android:name="androidx.startup.InitializationProvider"
+70-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:25:13-67
+71            android:authorities="com.example.aimlposedetector.androidx-startup"
+71-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:26:13-68
+72            android:exported="false" >
+72-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:27:13-37
+73            <meta-data
+73-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+74                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+74-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
+75                android:value="androidx.startup" />
+75-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Dell\.gradle\caches\transforms-4\e0be25df5e691ae3cbb14b78c7aa467a\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
+76            <meta-data
+76-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\Dell\.gradle\caches\transforms-4\83d3a1a670c6b918a79d422f72e29553\transformed\jetified-lifecycle-process-2.8.6\AndroidManifest.xml:29:13-31:52
+77                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+77-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\Dell\.gradle\caches\transforms-4\83d3a1a670c6b918a79d422f72e29553\transformed\jetified-lifecycle-process-2.8.6\AndroidManifest.xml:30:17-78
+78                android:value="androidx.startup" />
+78-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\Dell\.gradle\caches\transforms-4\83d3a1a670c6b918a79d422f72e29553\transformed\jetified-lifecycle-process-2.8.6\AndroidManifest.xml:31:17-49
+79            <meta-data
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+80                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+81                android:value="androidx.startup" />
+81-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+82        </provider>
+83
+84        <receiver
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+85            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+86            android:directBootAware="false"
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+87            android:enabled="true"
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+88            android:exported="true"
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+89            android:permission="android.permission.DUMP" >
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+90            <intent-filter>
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+91                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+92            </intent-filter>
+93            <intent-filter>
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+94                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+95            </intent-filter>
+96            <intent-filter>
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+97                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+98            </intent-filter>
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+100                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Dell\.gradle\caches\transforms-4\d15c2c2d7c893a95032709ed2237f415\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+101            </intent-filter>
+102        </receiver>
+103
+104        <service
+104-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:29:9-35:19
+105            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+105-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:30:13-103
+106            android:exported="false" >
+106-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:31:13-37
+107            <meta-data
+107-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:32:13-34:39
+108                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+108-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:33:17-94
+109                android:value="cct" />
+109-->[com.google.android.datatransport:transport-backend-cct:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\c521a5ced08333f6cf615a4fd9bf4466\transformed\jetified-transport-backend-cct-3.1.0\AndroidManifest.xml:34:17-36
+110        </service>
+111        <service
+111-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:26:9-30:19
+112            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+112-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:27:13-117
+113            android:exported="false"
+113-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:28:13-37
+114            android:permission="android.permission.BIND_JOB_SERVICE" >
+114-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:29:13-69
+115        </service>
+116
+117        <receiver
+117-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:32:9-34:40
+118            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+118-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:33:13-132
+119            android:exported="false" />
+119-->[com.google.android.datatransport:transport-runtime:3.1.0] C:\Users\Dell\.gradle\caches\transforms-4\cae9d10a7e044ed595d6bcf17b77577d\transformed\jetified-transport-runtime-3.1.0\AndroidManifest.xml:34:13-37
+120    </application>
+121
+122</manifest>
