@@ -26,6 +26,7 @@
     <color name="accent_standing">#7C4DFF</color>
     <color name="accent_curl">#FF6D00</color>
     <color name="accent_pushup">#00BFA5</color>
+    <color name="accent_hamstring">#E91E63</color>
 
     <!-- Camera HUD -->
     <color name="hud_bg">#CC000000</color>

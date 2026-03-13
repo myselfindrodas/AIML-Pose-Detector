@@ -1,15 +1,19 @@
 [
     {
-        "merged": "com.example.aimlposedetector.app-mergeDebugResources-42:/layout/activity_splash.xml",
-        "source": "com.example.aimlposedetector.app-main-45:/layout/activity_splash.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-mergeDebugResources-42:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-mergeDebugResources-42:/layout/activity_main.xml",
-        "source": "com.example.aimlposedetector.app-main-45:/layout/activity_main.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-mergeDebugResources-42:\\layout\\item_exercise.xml",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\item_exercise.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-mergeDebugResources-42:/layout/item_exercise.xml",
-        "source": "com.example.aimlposedetector.app-main-45:/layout/item_exercise.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-mergeDebugResources-42:\\layout\\activity_camera.xml",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\activity_camera.xml"
+    },
+    {
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-mergeDebugResources-42:\\layout\\activity_splash.xml",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\activity_splash.xml"
     },
     {
         "merged": "com.example.aimlposedetector.app-mergeDebugResources-42:/layout/activity_camera.xml",

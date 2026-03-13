@@ -2,6 +2,7 @@ R_DEF: Internal format may change without notice
 local
 color accent
 color accent_curl
+color accent_hamstring
 color accent_light
 color accent_pushup
 color accent_standing

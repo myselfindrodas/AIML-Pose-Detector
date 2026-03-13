@@ -1,42 +1,46 @@
 [
     {
-        "merged": "com.example.aimlposedetector.app-debug-43:/drawable_bg_feedback_bar.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/drawable/bg_feedback_bar.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\layout_activity_camera.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\activity_camera.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-debug-43:/drawable_bg_splash_icon.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/drawable/bg_splash_icon.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\activity_splash.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-debug-43:/drawable_bg_back_button.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/drawable/bg_back_button.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\drawable_bg_exercise_icon.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\drawable\\bg_exercise_icon.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-debug-43:/drawable_bg_circle_button.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/drawable/bg_circle_button.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\layout_item_exercise.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\item_exercise.xml"
+    },
+    {
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\drawable_bg_splash_icon.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\drawable\\bg_splash_icon.xml"
+    },
+    {
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\drawable_bg_feedback_bar.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\drawable\\bg_feedback_bar.xml"
+    },
+    {
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\drawable_bg_rounded_pill.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\drawable\\bg_rounded_pill.xml"
+    },
+    {
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\layout\\activity_main.xml"
     },
     {
         "merged": "com.example.aimlposedetector.app-debug-43:/layout_activity_camera.xml.flat",
         "source": "com.example.aimlposedetector.app-main-45:/layout/activity_camera.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-debug-43:/layout_activity_splash.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/layout/activity_splash.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\drawable_bg_back_button.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\drawable\\bg_back_button.xml"
     },
     {
-        "merged": "com.example.aimlposedetector.app-debug-43:/drawable_bg_rounded_pill.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/drawable/bg_rounded_pill.xml"
-    },
-    {
-        "merged": "com.example.aimlposedetector.app-debug-43:/layout_item_exercise.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/layout/item_exercise.xml"
-    },
-    {
-        "merged": "com.example.aimlposedetector.app-debug-43:/layout_activity_main.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/layout/activity_main.xml"
-    },
-    {
-        "merged": "com.example.aimlposedetector.app-debug-43:/drawable_bg_exercise_icon.xml.flat",
-        "source": "com.example.aimlposedetector.app-main-45:/drawable/bg_exercise_icon.xml"
+        "merged": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-debug-43:\\drawable_bg_circle_button.xml.flat",
+        "source": "C:\\Users\\Dell\\.gradle\\daemon\\8.7\\com.example.aimlposedetector.app-main-45:\\drawable\\bg_circle_button.xml"
     }
 ]

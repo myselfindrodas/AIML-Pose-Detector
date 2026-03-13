@@ -32,7 +32,7 @@ class CameraActivity : AppCompatActivity() {
 
     private lateinit var cameraExecutor: ExecutorService
     private var poseLandmarkerHelper: PoseLandmarkerHelper? = null
-    private var lensFacing: Int = CameraSelector.LENS_FACING_FRONT
+    private var lensFacing: Int = CameraSelector.LENS_FACING_BACK
     private var textToSpeech: TextToSpeech? = null
 
     private val requestPermissionLauncher =
@@ -114,6 +114,7 @@ class CameraActivity : AppCompatActivity() {
             ExerciseType.STANDING -> "Standing Posture"
             ExerciseType.BICEP_CURL -> "Bicep Curls"
             ExerciseType.PUSHUP -> "Pushups"
+            ExerciseType.HAMSTRING_PULL -> "Hamstring Pull"
         }
     }
 

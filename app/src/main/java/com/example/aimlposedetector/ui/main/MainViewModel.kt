@@ -36,6 +36,13 @@ class MainViewModel : ViewModel() {
                 description = "Monitor form and body alignment.",
                 iconEmoji = "\uD83E\uDD38",  // person cartwheeling (closest to exercise)
                 accentColorRes = R.color.accent_pushup
+            ),
+            ExerciseItem(
+                type = ExerciseType.HAMSTRING_PULL,
+                title = "Hamstring Pull",
+                description = "Pilates move: pull heel toward glutes with control.",
+                iconEmoji = "\uD83E\uDDB5",  // leg
+                accentColorRes = R.color.accent_hamstring
             )
         )
     }

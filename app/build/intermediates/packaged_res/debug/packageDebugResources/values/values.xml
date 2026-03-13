@@ -2,6 +2,7 @@
 <resources xmlns:ns1="http://schemas.android.com/tools">
     <color name="accent">#FF6D00</color>
     <color name="accent_curl">#FF6D00</color>
+    <color name="accent_hamstring">#E91E63</color>
     <color name="accent_light">#FF9E40</color>
     <color name="accent_pushup">#00BFA5</color>
     <color name="accent_standing">#7C4DFF</color>

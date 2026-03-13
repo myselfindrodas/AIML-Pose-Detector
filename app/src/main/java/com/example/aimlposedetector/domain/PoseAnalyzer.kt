@@ -27,9 +27,6 @@ data class PoseAnalysisResult(
 class PoseAnalyzer {
 
     // ── Landmark indices (BlazePose / MediaPipe) ─────────────────────────
-    // We read BOTH sides and pick the one with the more visible (lower
-    // visibility score is worse) landmarks, so the app works from any
-    // camera angle – frontal, left‑side, right‑side.
     private object J {
         const val EAR_R = 8;       const val EAR_L = 7
         const val SHOULDER_R = 12; const val SHOULDER_L = 11
@@ -41,12 +38,18 @@ class PoseAnalyzer {
     }
 
     // ── Bicep‑curl state ─────────────────────────────────────────────────
-    private var curlWasExtended = false   // saw a "fully extended" frame
+    private var curlWasExtended = false
     private var curlReps = 0
 
     // ── Pushup state ─────────────────────────────────────────────────────
-    private var pushWasTop = false        // saw a "top / arms locked" frame
+    private var pushWasTop = false
     private var pushReps = 0
+
+    // ── Hamstring-pull (Scissors) state ──────────────────────────────────
+    // Tracks the full cycle: Starting Leg Up -> Opposite Leg Up -> Starting Leg Up (Rep Done)
+    private var hamstringState = 0
+    private var hamstringStartingLeg = ""
+    private var hamstringReps = 0
 
     // ── Shared: track previous good/bad to detect transitions ──────────
     private var wasGoodForm = false
@@ -55,8 +58,14 @@ class PoseAnalyzer {
     fun resetCounts() {
         curlWasExtended = false
         curlReps = 0
+
         pushWasTop = false
         pushReps = 0
+
+        hamstringState = 0
+        hamstringStartingLeg = ""
+        hamstringReps = 0
+
         wasGoodForm = false
     }
 
@@ -77,6 +86,7 @@ class PoseAnalyzer {
             ExerciseType.BICEP_CURL -> analyzeBicepCurl(lm)
             ExerciseType.PUSHUP    -> analyzePushup(lm)
             ExerciseType.STANDING  -> analyzeStanding(lm)
+            ExerciseType.HAMSTRING_PULL -> analyzeHamstringPull(lm, poseResult.timestampMs())
         }
     }
 
@@ -84,6 +94,7 @@ class PoseAnalyzer {
         ExerciseType.BICEP_CURL -> curlReps
         ExerciseType.PUSHUP     -> pushReps
         ExerciseType.STANDING   -> 0
+        ExerciseType.HAMSTRING_PULL -> hamstringReps
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────
@@ -107,20 +118,7 @@ class PoseAnalyzer {
     // =====================================================================
     //  BICEP CURL
     // =====================================================================
-    //
-    //  Correct curl posture (GREEN skeleton):
-    //    1. Person is upright (hip below shoulder on screen).
-    //    2. Elbow is below shoulder (upper arm hangs down).
-    //  That's it.  The starting position (arms straight holding weights),
-    //  the mid‑curl, and the fully‑curled top are ALL valid positions.
-    //
-    //  Rep cycle:
-    //    • "Extended" when angle > 150° (arm nearly straight – start).
-    //    • "Curled"   when angle < 50°  (arm fully bent – top).
-    //    • One rep = extended → curled.
-    // =====================================================================
     private fun analyzeBicepCurl(landmarks: List<NormalizedLandmark>): PoseAnalysisResult {
-        // Try right side first; fall back to left if missing.
         var shoulder = pt(landmarks, J.SHOULDER_R)
         var elbow    = pt(landmarks, J.ELBOW_R)
         var wrist    = pt(landmarks, J.WRIST_R)
@@ -138,24 +136,11 @@ class PoseAnalyzer {
         }
 
         val elbowAngle = calculateAngle(shoulder, elbow, wrist)
-
-        // ── Form checks ──────────────────────────────────────────────────
-        // 1) Person is upright (hip‑Y > shoulder‑Y on screen).
         val isUpright = hip.y() > shoulder.y()
-
-        // 2) Upper arm hanging: elbow is below shoulder.
         val elbowBelowShoulder = elbow.y() > shoulder.y()
-
         val formOk = isUpright && elbowBelowShoulder
-
-        // ── Green / red decision ─────────────────────────────────────────
-        // Green for the ENTIRE curl range (arms straight down through fully
-        // curled) as long as form checks pass.  The user selected bicep‑curl
-        // mode, so standing with arms at sides holding weights IS the
-        // correct starting position.
         val isGoodNow = formOk
 
-        // ── Rep counting ─────────────────────────────────────────────────
         val isExtended = elbowAngle > 150.0
         val isCurled   = elbowAngle < 50.0
 
@@ -170,50 +155,21 @@ class PoseAnalyzer {
             justCompleted = true
         }
 
-        // ── Detect good→bad transition for voice alert ──────────────────
         val postureWentBad = wasGoodForm && !isGoodNow
         wasGoodForm = isGoodNow
 
-        // ── Feedback text ────────────────────────────────────────────────
         val feedback = when {
-            !isGoodNow && !isUpright ->
-                "Wrong posture! Stand upright."
-            !isGoodNow && !elbowBelowShoulder ->
-                "Wrong posture! Keep upper arm down."
-            justCompleted ->
-                "Bicep curl $curlReps done!"
-            else ->
-                "Correct pose  |  Reps: $curlReps"
+            !isGoodNow && !isUpright -> "Wrong posture! Stand upright."
+            !isGoodNow && !elbowBelowShoulder -> "Wrong posture! Keep upper arm down."
+            justCompleted -> "Bicep curl $curlReps done!"
+            else -> "Correct pose  |  Reps: $curlReps"
         }
 
-        return PoseAnalysisResult(
-            isGoodForm = isGoodNow,
-            feedbackMessage = feedback,
-            repCount = curlReps,
-            repJustCompleted = justCompleted,
-            postureAlert = postureWentBad
-        )
+        return PoseAnalysisResult(isGoodNow, feedback, curlReps, justCompleted, postureWentBad)
     }
 
     // =====================================================================
     //  PUSHUP
-    // =====================================================================
-    //
-    //  Correct pushup posture (GREEN skeleton):
-    //    Person must be in a horizontal plank position, NOT standing.
-    //    Three checks confirm this:
-    //      1. Shoulder and hip are at a similar Y height.
-    //      2. Hip is NOT far below shoulder (rejects frontal standing).
-    //      3. Ankle is NOT far below shoulder (rejects any upright pose).
-    //    All three must pass.  Then any part of the pushup motion (top,
-    //    mid, bottom) is GREEN.
-    //
-    //  Standing upright = RED ("Get into pushup position").
-    //
-    //  Rep cycle:
-    //    • "Top"    when elbow angle > 150° (arms locked out).
-    //    • "Bottom" when elbow angle < 90°  (chest down).
-    //    • One rep = top → bottom.
     // =====================================================================
     private fun analyzePushup(landmarks: List<NormalizedLandmark>): PoseAnalysisResult {
         var shoulder = pt(landmarks, J.SHOULDER_R)
@@ -237,33 +193,14 @@ class PoseAnalyzer {
         val elbowAngle = calculateAngle(shoulder, elbow, wrist)
         val bodyAngle  = calculateAngle(shoulder, hip, ankle)
 
-        // ── Form check ───────────────────────────────────────────────────
-        // The person must be in a horizontal pushup / plank position,
-        // NOT standing upright.  Three independent checks:
-        //
-        //   1) Shoulder–hip Y‑gap is small  (torso is level).
-        //   2) Hip is NOT far below shoulder (rules out upright standing
-        //      viewed from the front, where hip.y >> shoulder.y).
-        //   3) Ankle is NOT far below shoulder (when standing the ankle
-        //      is way below; in a plank it's at a similar height).
-        //
-        // All three must pass for the position to count as "horizontal."
         val shoulderHipYDiff = abs(shoulder.y() - hip.y())
         val hipFarBelowShoulder   = (hip.y() - shoulder.y()) > 0.13f
         val ankleFarBelowShoulder = (ankle.y() - shoulder.y()) > 0.35f
-        val isHorizontal = shoulderHipYDiff < 0.20f
-                && !hipFarBelowShoulder
-                && !ankleFarBelowShoulder
-
-        // Body alignment is a softer feedback cue, not a gate for green.
+        val isHorizontal = shoulderHipYDiff < 0.20f && !hipFarBelowShoulder && !ankleFarBelowShoulder
         val bodyStraight = bodyAngle > 150.0
 
-        // ── Green / red decision ─────────────────────────────────────────
-        // GREEN for the entire pushup motion as long as the person is in a
-        // horizontal position (plank / pushup stance).
         val isGoodNow = isHorizontal
 
-        // ── Rep counting ─────────────────────────────────────────────────
         val isTop    = elbowAngle > 150.0
         val isBottom = elbowAngle < 90.0
 
@@ -278,38 +215,21 @@ class PoseAnalyzer {
             justCompleted = true
         }
 
-        // ── Detect good→bad transition for voice alert ──────────────────
         val postureWentBad = wasGoodForm && !isGoodNow
         wasGoodForm = isGoodNow
 
-        // ── Feedback text ────────────────────────────────────────────────
         val feedback = when {
-            !isGoodNow && !isHorizontal ->
-                "Wrong posture! Get into pushup position."
-            justCompleted ->
-                "Pushup $pushReps done!"
-            isGoodNow && !bodyStraight ->
-                "Correct pose  |  Reps: $pushReps  (straighten back)"
-            else ->
-                "Correct pose  |  Reps: $pushReps"
+            !isGoodNow && !isHorizontal -> "Wrong posture! Get into pushup position."
+            justCompleted -> "Pushup $pushReps done!"
+            isGoodNow && !bodyStraight -> "Correct pose  |  Reps: $pushReps  (straighten back)"
+            else -> "Correct pose  |  Reps: $pushReps"
         }
 
-        return PoseAnalysisResult(
-            isGoodForm = isGoodNow,
-            feedbackMessage = feedback,
-            repCount = pushReps,
-            repJustCompleted = justCompleted,
-            postureAlert = postureWentBad
-        )
+        return PoseAnalysisResult(isGoodNow, feedback, pushReps, justCompleted, postureWentBad)
     }
 
     // =====================================================================
     //  STANDING POSTURE
-    // =====================================================================
-    //
-    //  Good posture:
-    //    1. Person is upright (hip below shoulder on screen).
-    //    2. Ear‑Shoulder‑Hip angle ≥ 160° (head not forward).
     // =====================================================================
     private fun analyzeStanding(landmarks: List<NormalizedLandmark>): PoseAnalysisResult {
         var ear      = pt(landmarks, J.EAR_R)
@@ -334,19 +254,106 @@ class PoseAnalyzer {
         wasGoodForm = goodPosture
 
         val feedback = when {
-            !goodPosture && !isUpright ->
-                "Wrong posture! Stand upright."
-            !goodPosture ->
-                "Wrong posture! Pull head back over shoulders."
+            !goodPosture && !isUpright -> "Wrong posture! Stand upright."
+            !goodPosture -> "Wrong posture! Pull head back over shoulders."
+            else -> "Correct pose"
+        }
+
+        return PoseAnalysisResult(goodPosture, feedback, 0, false, postureWentBad)
+    }
+
+    // =====================================================================
+    //  HAMSTRING PULL (Supine Pilates Scissors)
+    // =====================================================================
+    //
+    //  Correct hamstring stretch posture (GREEN skeleton):
+    //    1. Person is lying on their back (shoulder and hip at similar Y).
+    //
+    //  Rep cycle:
+    //    • 1 full rep = Starting Leg Up -> Opposite Leg Up -> Starting Leg Up.
+    // =====================================================================
+    private fun analyzeHamstringPull(
+        landmarks: List<NormalizedLandmark>,
+        frameTimeMs: Long
+    ): PoseAnalysisResult {
+
+        val shoulder = pt(landmarks, J.SHOULDER_R) ?: pt(landmarks, J.SHOULDER_L)
+        val hip      = pt(landmarks, J.HIP_R) ?: pt(landmarks, J.HIP_L)
+        val kneeR    = pt(landmarks, J.KNEE_R)
+        val ankleR   = pt(landmarks, J.ANKLE_R)
+        val kneeL    = pt(landmarks, J.KNEE_L)
+        val ankleL   = pt(landmarks, J.ANKLE_L)
+
+        if (shoulder == null || hip == null || kneeR == null || ankleR == null || kneeL == null || ankleL == null) {
+            return PoseAnalysisResult(false, "Show your full body side-on.", hamstringReps)
+        }
+
+        // ── Form checks ───────────────────────────────────────────────────
+        val isLyingDown = abs(shoulder.y() - hip.y()) < 0.35f
+
+        val rightLegStraight = calculateAngle(hip, kneeR, ankleR) > 130.0
+        val leftLegStraight  = calculateAngle(hip, kneeL, ankleL) > 130.0
+        val legsStraight = rightLegStraight && leftLegStraight
+
+        val isGoodNow = isLyingDown
+
+        // ── Rep counting ─────────────────────────────────────────────────
+        val legAngle = calculateAngle(ankleR, hip, ankleL)
+
+        // Up: legs spread apart with one ankle significantly higher on screen.
+        val isRightUp = legAngle > 60.0 && ankleR.y() < (ankleL.y() - 0.05f)
+        val isLeftUp  = legAngle > 60.0 && ankleL.y() < (ankleR.y() - 0.05f)
+
+        var justCompleted = false
+
+        // State Machine: Leg A Up (State 1) -> Leg B Up (State 2) -> Leg A Up (Rep Done, back to State 1)
+        if (isGoodNow) {
+            if (isRightUp) {
+                if (hamstringState == 0) {
+                    hamstringStartingLeg = "RIGHT"
+                    hamstringState = 1
+                } else if (hamstringState == 1 && hamstringStartingLeg == "LEFT") {
+                    hamstringState = 2 // Opposite leg reached
+                } else if (hamstringState == 2 && hamstringStartingLeg == "RIGHT") {
+                    hamstringReps += 1
+                    justCompleted = true
+                    hamstringState = 1 // Reset state to 1 for the next consecutive cycle
+                }
+            } else if (isLeftUp) {
+                if (hamstringState == 0) {
+                    hamstringStartingLeg = "LEFT"
+                    hamstringState = 1
+                } else if (hamstringState == 1 && hamstringStartingLeg == "RIGHT") {
+                    hamstringState = 2 // Opposite leg reached
+                } else if (hamstringState == 2 && hamstringStartingLeg == "LEFT") {
+                    hamstringReps += 1
+                    justCompleted = true
+                    hamstringState = 1 // Reset state to 1 for the next consecutive cycle
+                }
+            }
+        }
+
+        // ── Detect good→bad transition for voice alert ──────────────────
+        val postureWentBad = wasGoodForm && !isGoodNow
+        wasGoodForm = isGoodNow
+
+        // ── Feedback text ────────────────────────────────────────────────
+        val feedback = when {
+            !isGoodNow && !isLyingDown ->
+                "Wrong posture! Lie flat on your back."
+            justCompleted ->
+                "Hamstring Pull $hamstringReps done!"
+            isGoodNow && !legsStraight ->
+                "Correct pose  |  Reps: $hamstringReps  (keep legs straight)"
             else ->
-                "Correct pose"
+                "Correct pose  |  Reps: $hamstringReps"
         }
 
         return PoseAnalysisResult(
-            isGoodForm = goodPosture,
+            isGoodForm = isGoodNow,
             feedbackMessage = feedback,
-            repCount = 0,
-            repJustCompleted = false,
+            repCount = hamstringReps,
+            repJustCompleted = justCompleted,
             postureAlert = postureWentBad
         )
     }

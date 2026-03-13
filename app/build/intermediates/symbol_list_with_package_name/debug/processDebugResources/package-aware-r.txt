@@ -1357,6 +1357,7 @@ color abc_tint_spinner
 color abc_tint_switch_track
 color accent
 color accent_curl
+color accent_hamstring
 color accent_light
 color accent_material_dark
 color accent_material_light
